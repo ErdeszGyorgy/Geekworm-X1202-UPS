@@ -7,7 +7,7 @@
 
 - Unplugging the power does nothing. The Pi keeps running on battery, and the UPS never switches off.
 - Nothing warns you. The monitoring service has simply stopped.
-- `battery.py` / `battery_v2.py` fails with `FileNotFoundError` at `gpiod.Chip(...)`.
+- `battery.py` fails with `FileNotFoundError` at `gpiod.Chip(...)`.
 
 ## Cause
 
