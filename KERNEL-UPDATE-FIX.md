@@ -68,15 +68,15 @@ systemctl status power-monitor --no-pager
 
 It should say `active (running)`. The script uses the libgpiod 1.x Python API (`get_line`), which is what Bookworm's package provides here.
 
-## Fix 2: battery status (`battery_v3.py`)
+## Fix 2: battery status (`battery_v2.py`)
 
-`battery_v3.py` replaces the earlier versions:
+`battery_v2.py` replaces the earlier versions:
 
 - no `gpiod` and no chip number (the GPIO26 request was never used, so it is gone)
 - reads the charging pin with `pinctrl lev 16`, which uses the fixed BCM number and does not change the pin
 
 ```bash
-sudo python3 /home/pi/x1202/battery_v3.py
+sudo python3 /home/pi/x1202/battery_v2.py
 ```
 
 Example output:
