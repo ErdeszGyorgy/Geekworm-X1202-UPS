@@ -6,7 +6,8 @@ import time
 from subprocess import call
 
 PLD_PIN = 6
-chip = gpiod.Chip('gpiochip4')
+import glob
+chip = next(c for c in map(gpiod.Chip, sorted(glob.glob('/dev/gpiochip*'))) if c.label() == 'pinctrl-rp1')
 pld_line = chip.get_line(PLD_PIN)
 pld_line.request(consumer="PLD", type=gpiod.LINE_REQ_DIR_IN)
 try:
